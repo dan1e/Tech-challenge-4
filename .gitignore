@@ -1,0 +1,41 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Environment variables
+.env
+
+# Logs & MLflow local stores
+logs/*.log
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Model binaries (keep directory structure)
+models/*.joblib
+models/*.pkl
+models/*.json
+
+# Raw / generated large datasets (keep directory structure)
+data/raw/*.csv
+data/raw/*.parquet
+data/reference/*.csv
+data/reference/*.parquet
+data/production/*.csv
+data/production/*.parquet
+
+# Cache & testing
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# OS
+.DS_Store
+Thumbs.db

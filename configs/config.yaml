@@ -1,0 +1,60 @@
+project:
+  name: "credit-scoring-mlops"
+  random_state: 42
+
+paths:
+  raw_data: "data/raw/credit_raw.csv"
+  reference_data: "data/reference/credit_reference.csv"
+  production_data: "data/production/credit_production.csv"
+  corrupted_data: "data/production/credit_corrupted.csv"
+  predictions_data: "data/production/credit_predictions.csv"
+  model_artifact: "models/credit_scoring_model.joblib"
+  drift_report_html: "reports/drift_report.html"
+  drift_summary_json: "reports/drift_summary.json"
+  observability_report_html: "reports/observability_summary.html"
+  log_file: "logs/pipeline.log"
+
+data:
+  n_samples: 6000
+  reference_ratio: 0.6
+  target_column: "default"
+  id_column: "customer_id"
+
+contracts:
+  min_age: 18
+  max_age: 100
+  min_income: 500.0
+  max_income: 500000.0
+  min_credit_amount: 100.0
+  max_credit_utilization: 1.0
+  allowed_employment_statuses:
+    - "employed"
+    - "self_employed"
+    - "unemployed"
+    - "retired"
+
+model:
+  algorithm: "xgboost"
+  params:
+    n_estimators: 120
+    max_depth: 4
+    learning_rate: 0.08
+    subsample: 0.9
+    random_state: 42
+    eval_metric: "logloss"
+
+drift_simulation:
+  income_shift_multiplier: 0.65
+  unemployment_rate_boost: 0.25
+  utilization_shift_add: 0.22
+  concept_drift_strength: 0.30
+
+drift_detection:
+  psi_threshold: 0.20
+  ks_pvalue_threshold: 0.05
+  share_drifted_features_alert: 0.30
+
+observability:
+  mlflow_tracking_uri: "sqlite:///mlflow.db"
+  mlflow_experiment_name: "credit-scoring-observability"
+  prometheus_port: 8000
