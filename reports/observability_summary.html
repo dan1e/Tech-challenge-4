@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>Observabilidade MLOps - Credit Scoring</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; background: #f7f9fc; color: #1f2937; }
+    h1, h2 { color: #0f172a; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; }
+    .card .label { font-size: 12px; color: #64748b; text-transform: uppercase; }
+    .card .value { font-size: 22px; font-weight: bold; margin-top: 6px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; margin-bottom: 24px; }
+    th, td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; font-size: 13px; }
+    th { background: #f1f5f9; }
+    pre {
+      background: #0f172a; color: #e2e8f0; padding: 14px;
+      border-radius: 8px; overflow-x: auto; font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Dashboard de Observabilidade - Credit Scoring MLOps</h1>
+  <p>Gerado em: 2026-12-16T01:57:45.964323+00:00</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="label">Status Geral</div>
+      <div class="value">ALERT_DRIFT</div>
+    </div>
+    <div class="card">
+      <div class="label">Bloqueios de Contrato</div>
+      <div class="value">8</div>
+    </div>
+    <div class="card">
+      <div class="label">Alertas de Drift</div>
+      <div class="value">1</div>
+    </div>
+    <div class="card">
+      <div class="label">Share Features c/ Drift</div>
+      <div class="value">50.0%</div>
+    </div>
+    <div class="card">
+      <div class="label">ROC-AUC Baseline</div>
+      <div class="value">0.6775</div>
+    </div>
+  </div>
+
+  <h2>Saude das Etapas do Pipeline</h2>
+  <table>
+    <thead>
+      <tr><th>Etapa</th><th>Status</th><th>Latencia</th><th>Registros Processados</th></tr>
+    </thead>
+    <tbody><tr><td>stage1_validation_train</td><td><strong>SUCCESS</strong></td><td>1.584s</td><td>3650</td></tr>
+<tr><td>stage2_drift_detection</td><td><strong>SUCCESS</strong></td><td>1.974s</td><td>2400</td></tr>
+<tr><td>stage3_observability</td><td><strong>SUCCESS</strong></td><td>0.001s</td><td>8</td></tr></tbody>
+  </table>
+
+  <h2>Testes Estatisticos de Drift (PSI &amp; Kolmogorov-Smirnov)</h2>
+  <table>
+    <thead><tr><th>Feature</th><th>PSI</th><th>KS p-value</th><th>Drift Detectado</th></tr></thead>
+    <tbody><tr><td>age</td><td>0.0059</td><td>0.607034</td><td>NAO</td></tr>
+<tr><td>income</td><td>0.4679</td><td>0.000000</td><td>SIM</td></tr>
+<tr><td>credit_amount</td><td>0.0075</td><td>0.408824</td><td>NAO</td></tr>
+<tr><td>credit_utilization</td><td>3.0268</td><td>0.000000</td><td>SIM</td></tr>
+<tr><td>debt_to_income</td><td>2.3776</td><td>0.000000</td><td>SIM</td></tr>
+<tr><td>existing_loans</td><td>0.0006</td><td>0.999293</td><td>NAO</td></tr>
+<tr><td>payment_history_score</td><td>0.0035</td><td>0.158552</td><td>NAO</td></tr>
+<tr><td>employment_status</td><td>0.3272</td><td>1.000000</td><td>SIM</td></tr></tbody>
+  </table>
+
+  <h2>Metricas Prometheus (Snapshot)</h2>
+  <pre># HELP credit_pipeline_runs_total Total de execucoes por etapa e status
+# TYPE credit_pipeline_runs_total counter
+credit_pipeline_runs_total{stage=&quot;stage1&quot;,status=&quot;SUCCESS&quot;} 1.0
+credit_pipeline_runs_total{stage=&quot;stage2&quot;,status=&quot;SUCCESS&quot;} 1.0
+credit_pipeline_runs_total{stage=&quot;stage3&quot;,status=&quot;SUCCESS&quot;} 1.0
+# HELP credit_pipeline_runs_created Total de execucoes por etapa e status
+# TYPE credit_pipeline_runs_created gauge
+credit_pipeline_runs_created{stage=&quot;stage1&quot;,status=&quot;SUCCESS&quot;} 1.7973862659619842e+09
+credit_pipeline_runs_created{stage=&quot;stage2&quot;,status=&quot;SUCCESS&quot;} 1.7973862659621248e+09
+credit_pipeline_runs_created{stage=&quot;stage3&quot;,status=&quot;SUCCESS&quot;} 1.797386265962241e+09
+# HELP credit_pipeline_stage_duration_seconds Latencia de execucao de cada etapa do pipeline em segundos
+# TYPE credit_pipeline_stage_duration_seconds histogram
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;0.005&quot;,stage=&quot;stage1&quot;} 0.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;0.01&quot;,stage=&quot;stage1&quot;} 0.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;0.025&quot;,stage=&quot;stage1&quot;} 0.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;0.05&quot;,stage=&quot;stage1&quot;} 0.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;0.075&quot;,stage=&quot;stage1&quot;} 0.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;0.1&quot;,stage=&quot;stage1&quot;} 0.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;0.25&quot;,stage=&quot;stage1&quot;} 0.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;0.5&quot;,stage=&quot;stage1&quot;} 0.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;0.75&quot;,stage=&quot;stage1&quot;} 0.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;1.0&quot;,stage=&quot;stage1&quot;} 0.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;2.5&quot;,stage=&quot;stage1&quot;} 1.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;5.0&quot;,stage=&quot;stage1&quot;} 1.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;7.5&quot;,stage=&quot;stage1&quot;} 1.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;10.0&quot;,stage=&quot;stage1&quot;} 1.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;+Inf&quot;,stage=&quot;stage1&quot;} 1.0
+credit_pipeline_stage_duration_seconds_count{stage=&quot;stage1&quot;} 1.0
+credit_pipeline_stage_duration_seconds_sum{stage=&quot;stage1&quot;} 1.5843
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;0.005&quot;,stage=&quot;stage2&quot;} 0.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;0.01&quot;,stage=&quot;stage2&quot;} 0.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;0.025&quot;,stage=&quot;stage2&quot;} 0.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;0.05&quot;,stage=&quot;stage2&quot;} 0.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;0.075&quot;,stage=&quot;stage2&quot;} 0.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;0.1&quot;,stage=&quot;stage2&quot;} 0.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;0.25&quot;,stage=&quot;stage2&quot;} 0.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;0.5&quot;,stage=&quot;stage2&quot;} 0.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;0.75&quot;,stage=&quot;stage2&quot;} 0.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;1.0&quot;,stage=&quot;stage2&quot;} 0.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;2.5&quot;,stage=&quot;stage2&quot;} 1.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;5.0&quot;,stage=&quot;stage2&quot;} 1.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;7.5&quot;,stage=&quot;stage2&quot;} 1.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;10.0&quot;,stage=&quot;stage2&quot;} 1.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;+Inf&quot;,stage=&quot;stage2&quot;} 1.0
+credit_pipeline_stage_duration_seconds_count{stage=&quot;stage2&quot;} 1.0
+credit_pipeline_stage_duration_seconds_sum{stage=&quot;stage2&quot;} 1.974
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;0.005&quot;,stage=&quot;stage3&quot;} 1.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;0.01&quot;,stage=&quot;stage3&quot;} 1.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;0.025&quot;,stage=&quot;stage3&quot;} 1.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;0.05&quot;,stage=&quot;stage3&quot;} 1.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;0.075&quot;,stage=&quot;stage3&quot;} 1.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;0.1&quot;,stage=&quot;stage3&quot;} 1.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;0.25&quot;,stage=&quot;stage3&quot;} 1.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;0.5&quot;,stage=&quot;stage3&quot;} 1.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;0.75&quot;,stage=&quot;stage3&quot;} 1.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;1.0&quot;,stage=&quot;stage3&quot;} 1.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;2.5&quot;,stage=&quot;stage3&quot;} 1.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;5.0&quot;,stage=&quot;stage3&quot;} 1.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;7.5&quot;,stage=&quot;stage3&quot;} 1.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;10.0&quot;,stage=&quot;stage3&quot;} 1.0
+credit_pipeline_stage_duration_seconds_bucket{le=&quot;+Inf&quot;,stage=&quot;stage3&quot;} 1.0
+credit_pipeline_stage_duration_seconds_count{stage=&quot;stage3&quot;} 1.0
+credit_pipeline_stage_duration_seconds_sum{stage=&quot;stage3&quot;} 0.0011
+# HELP credit_pipeline_stage_duration_seconds_created Latencia de execucao de cada etapa do pipeline em segundos
+# TYPE credit_pipeline_stage_duration_seconds_created gauge
+credit_pipeline_stage_duration_seconds_created{stage=&quot;stage1&quot;} 1.797386265962024e+09
+credit_pipeline_stage_duration_seconds_created{stage=&quot;stage2&quot;} 1.7973862659621527e+09
+credit_pipeline_stage_duration_seconds_created{stage=&quot;stage3&quot;} 1.797386265962269e+09
+# HELP credit_records_processed_total Volume total de registros processados por etapa
+# TYPE credit_records_processed_total counter
+credit_records_processed_total{stage=&quot;stage1&quot;} 3650.0
+credit_records_processed_total{stage=&quot;stage2&quot;} 2400.0
+# HELP credit_records_processed_created Volume total de registros processados por etapa
+# TYPE credit_records_processed_created gauge
+credit_records_processed_created{stage=&quot;stage1&quot;} 1.7973862659621012e+09
+credit_records_processed_created{stage=&quot;stage2&quot;} 1.7973862659622095e+09
+# HELP credit_data_contract_failures_total Quantidade de violacoes interceptadas pelo contrato de dados
+# TYPE credit_data_contract_failures_total counter
+credit_data_contract_failures_total 8.0
+# HELP credit_data_contract_failures_created Quantidade de violacoes interceptadas pelo contrato de dados
+# TYPE credit_data_contract_failures_created gauge
+credit_data_contract_failures_created 1.7973862659618928e+09
+# HELP credit_drift_alerts_total Quantidade de alertas de drift disparados
+# TYPE credit_drift_alerts_total counter
+credit_drift_alerts_total 1.0
+# HELP credit_drift_alerts_created Quantidade de alertas de drift disparados
+# TYPE credit_drift_alerts_created gauge
+credit_drift_alerts_created 1.797386265961912e+09
+# HELP credit_drifted_features_share Proporcao de features com drift detectado (0.0 a 1.0)
+# TYPE credit_drifted_features_share gauge
+credit_drifted_features_share 0.5
+</pre>
+
+  <h2>Logs Centralizados Recentes</h2>
+  <table>
+    <thead><tr><th>Timestamp</th><th>Nivel</th><th>Modulo</th><th>Mensagem</th></tr></thead>
+    <tbody><tr><td>2026-12-16T01:57:42.399622+00:00</td><td>INFO</td><td>stage1.validation_train</td><td>Iniciando Etapa 1: Geracao/Carga, Data Contracts e Modelo Baseline.</td></tr>
+<tr><td>2026-12-16T01:57:42.586946+00:00</td><td>INFO</td><td>stage1.validation_train</td><td>Contrato validado com sucesso no Dataset de Referencia (3600 linhas).</td></tr>
+<tr><td>2026-12-16T01:57:42.659929+00:00</td><td>WARNING</td><td>stage1.validation_train</td><td>Bloqueio de ingestao comprovado pelo Data Contract: Contrato de dados violado: 8 falha(s) detectada(s). Ingestao bloqueada.</td></tr>
+<tr><td>2026-12-16T01:57:43.983400+00:00</td><td>INFO</td><td>stage1.validation_train</td><td>Modelo baseline treinado e salvo em models/credit_scoring_model.joblib | Metricas: {&#x27;accuracy&#x27;: 0.7083, &#x27;precision&#x27;: 0.4845, &#x27;recall&#x27;: 0.2271, &#x27;f1_score&#x27;: 0.3092, &#x27;roc_auc&#x27;: 0.6775}</td></tr>
+<tr><td>2026-12-16T01:57:43.985831+00:00</td><td>INFO</td><td>stage2.drift_detection</td><td>Iniciando Etapa 2: Simulacao de Drift, Predicoes e Deteccao Estatistica.</td></tr>
+<tr><td>2026-12-16T01:57:44.130943+00:00</td><td>INFO</td><td>stage2.drift_detection</td><td>Predicoes geradas para 2400 registros em producao (taxa prevista de default: 43.75%).</td></tr>
+<tr><td>2026-12-16T01:57:45.959484+00:00</td><td>WARNING</td><td>stage2.drift_detection</td><td>ALERTA DE DRIFT: 4/8 features degradadas (share=50.0%). Relatorio: reports/drift_report.html</td></tr>
+<tr><td>2026-12-16T01:57:45.961271+00:00</td><td>INFO</td><td>stage3.observability</td><td>Iniciando Etapa 3: Observabilidade de Pipelines, MLflow e Prometheus.</td></tr></tbody>
+  </table>
+</body>
+</html>

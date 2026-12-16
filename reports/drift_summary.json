@@ -1,0 +1,64 @@
+{
+  "dataset_drift_detected": true,
+  "drifted_features_count": 4,
+  "total_features": 8,
+  "drifted_features_share": 0.5,
+  "drift_alert_triggered": true,
+  "thresholds": {
+    "psi_threshold": 0.2,
+    "ks_pvalue_threshold": 0.05,
+    "share_drifted_features_alert": 0.3
+  },
+  "report_html_path": "reports/drift_report.html",
+  "summary_json_path": "reports/drift_summary.json",
+  "features": [
+    {
+      "feature": "age",
+      "psi": 0.0059,
+      "ks_pvalue": 0.607034,
+      "drift_detected": false
+    },
+    {
+      "feature": "income",
+      "psi": 0.4679,
+      "ks_pvalue": 0.0,
+      "drift_detected": true
+    },
+    {
+      "feature": "credit_amount",
+      "psi": 0.0075,
+      "ks_pvalue": 0.408824,
+      "drift_detected": false
+    },
+    {
+      "feature": "credit_utilization",
+      "psi": 3.0268,
+      "ks_pvalue": 0.0,
+      "drift_detected": true
+    },
+    {
+      "feature": "debt_to_income",
+      "psi": 2.3776,
+      "ks_pvalue": 0.0,
+      "drift_detected": true
+    },
+    {
+      "feature": "existing_loans",
+      "psi": 0.0006,
+      "ks_pvalue": 0.999293,
+      "drift_detected": false
+    },
+    {
+      "feature": "payment_history_score",
+      "psi": 0.0035,
+      "ks_pvalue": 0.158552,
+      "drift_detected": false
+    },
+    {
+      "feature": "employment_status",
+      "psi": 0.3272,
+      "ks_pvalue": 1.0,
+      "drift_detected": true
+    }
+  ]
+}
